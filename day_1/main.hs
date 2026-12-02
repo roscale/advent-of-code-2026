@@ -1,5 +1,4 @@
 import Data.IntMap (empty, insertWith, toList)
-import Data.IntMap qualified
 import Data.List
 import Data.Ord
 
