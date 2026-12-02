@@ -1,12 +1,14 @@
-import Data.List (elemIndex, sortBy)
-import Data.Maybe (fromJust)
-import Data.Ord (comparing)
+import Data.List
+import Data.Ord
 
 main = do
   input <- readFile "input.txt"
   let waypoints = map waypoint input
 
   print $ foldl next 0 waypoints
+
+  let longest = sortOn (Down . distance 0) waypoints
+  print $ foldl next 0 longest
 
 waypoint letter = case letter of
   'r' -> 0
@@ -16,6 +18,6 @@ waypoint letter = case letter of
   'b' -> 4
   'v' -> 5
 
-next from to = from + step from to
+next from to = from + distance from to
 
-step from to = (to - from - 1) `mod` 6 + 1
+distance from to = (to - from - 1) `mod` 6 + 1
