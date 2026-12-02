@@ -1,13 +1,21 @@
+import Data.List (elemIndex, sortBy)
+import Data.Maybe (fromJust)
+import Data.Ord (comparing)
+
 main = do
   input <- readFile "input.txt"
-  print $ foldl advance 0 input
+  let waypoints = map waypoint input
 
-advance pos letter = pos + (step letter - pos) `mod` 6 + 1
-  where
-    step letter = case letter of
-      'o' -> 0
-      'y' -> 1
-      'g' -> 2
-      'b' -> 3
-      'v' -> 4
-      'r' -> 5
+  print $ foldl next 0 waypoints
+
+waypoint letter = case letter of
+  'r' -> 0
+  'o' -> 1
+  'y' -> 2
+  'g' -> 3
+  'b' -> 4
+  'v' -> 5
+
+next from to = from + step from to
+
+step from to = (to - from - 1) `mod` 6 + 1
