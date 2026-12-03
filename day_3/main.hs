@@ -1,6 +1,4 @@
-import Data.Array (Ix (range))
 import Data.List ((!?))
-import Data.Maybe (fromJust, isJust)
 
 main = do
   matrix <- lines <$> readFile "input.txt"
