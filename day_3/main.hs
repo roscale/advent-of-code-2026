@@ -17,7 +17,7 @@ squaresAt matrix withRotations (x, y) = case isTree (x, y) of
   False -> 0
   True -> length squares
   where
-    squares = filter (all isTree) $ map getBottomCorners rightTrees
+    squares = filter (all isTree) $ map bottomCorners rightTrees
 
     rightTrees = filter isTree area
       where
@@ -25,7 +25,7 @@ squaresAt matrix withRotations (x, y) = case isTree (x, y) of
         ys = if withRotations then [y .. edge] else [y]
         edge = length matrix - 1
 
-    getBottomCorners (rightX, rightY) = [bottom, bottomRight]
+    bottomCorners (rightX, rightY) = [bottom, bottomRight]
       where
         (dx, dy) = (rightX - x, rightY - y)
         bottom = (x - dy, y + dx)
