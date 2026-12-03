@@ -10,17 +10,17 @@ main = do
 
 squaresAt matrix (y, x) = case isTree (y, x) of
   False -> 0
-  True -> countSquares
+  True -> length squares
   where
-    countSquares = countTrues $ map isSquare (possibleSquares)
+    squares = filter isSquare potentialSquares
 
-    possibleSquares = [possibleSquare d | d <- takeWhile withinBounds [1 ..]]
-    possibleSquare d = [(y, x), (y, x + d), (y + d, x), (y + d, x + d)]
+    potentialSquares = takeWhile (all withinBounds) $ map potentialSquare [1 ..]
+    potentialSquare d = [(y, x), (y, x + d), (y + d, x), (y + d, x + d)]
 
     isSquare = all isTree
     isTree p = at p == '#'
 
-    withinBounds d = isJust $ maybeAt (y + d, x + d)
+    withinBounds p = isJust $ maybeAt p
     at p = fromJust $ maybeAt p
     maybeAt (y, x) = matrix !? y >>= (!? x)
 
