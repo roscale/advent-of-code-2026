@@ -20,8 +20,8 @@ squaresAt matrix (y, x) = case isTree (y, x) of
     isSquare = all isTree
     isTree p = at p == '#'
 
-    withinBounds p = isJust $ maybeAt p
-    at p = fromJust $ maybeAt p
+    withinBounds = isJust . maybeAt
+    at = fromJust . maybeAt
     maybeAt (y, x) = matrix !? y >>= (!? x)
 
 countTrues = length . filter id
