@@ -8,22 +8,29 @@ main = do
 
   print $ sum $ map (squaresAt matrix) $ grid len
 
-squaresAt matrix (y, x) = case isTree (y, x) of
+squaresAt matrix (x, y) = case isTree (x, y) of
   False -> 0
   True -> length squares
   where
-    squares = filter isSquare potentialSquares
+    squares =
+      filter (all isTree) $ map getBottomCorners rightTrees
 
-    potentialSquares = takeWhile (all withinBounds) $ map potentialSquare [1 ..]
-    potentialSquare d = [(y, x + d), (y + d, x), (y + d, x + d)]
+    rightTrees = filter isTree area
+      where
+        area = [(dx, dy) | dx <- [x + 1 .. limit], dy <- [y .. limit]]
+        limit = length matrix - 1
 
-    isSquare = all isTree
-    isTree p = at p == '#'
+    getBottomCorners right = [bottom, bottomRight]
+      where
+        (dx, dy) = dist (x, y) right
+        bottom = (x - dy, y + dx)
+        bottomRight = (x + dx - dy, y + dy + dx)
 
-    withinBounds = isJust . maybeAt
-    at = fromJust . maybeAt
-    maybeAt (y, x) = matrix !? y >>= (!? x)
+    isTree p = at p == Just '#'
+    at (x, y) = matrix !? y >>= (!? x)
 
 countTrues = length . filter id
 
-grid len = [(y, x) | y <- [0 .. len - 1], x <- [0 .. len - 1]]
+grid len = [(x, y) | x <- [0 .. len - 1], y <- [0 .. len - 1]]
+
+dist (xa, ya) (xb, yb) = (xb - xa, yb - ya)
