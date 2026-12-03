@@ -22,10 +22,10 @@ squares matrix withRotations = map squaresAt grid
             area = [(dx, dy) | dx <- [x + 1 .. len - 1], dy <- ys]
             ys = if withRotations then [y .. len - 1] else [y]
 
-        bottomCorners (rightX, rightY) = [bottom, bottomRight]
+        bottomCorners (rightX, rightY) = [bottomLeft, bottomRight]
           where
             (dx, dy) = (rightX - x, rightY - y)
-            bottom = (x - dy, y + dx)
+            bottomLeft = (x - dy, y + dx)
             bottomRight = (x + dx - dy, y + dy + dx)
 
         isTree p = at p == Just '#'
