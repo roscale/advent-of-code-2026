@@ -15,7 +15,7 @@ squaresAt matrix (y, x) = case isTree (y, x) of
     squares = filter isSquare potentialSquares
 
     potentialSquares = takeWhile (all withinBounds) $ map potentialSquare [1 ..]
-    potentialSquare d = [(y, x), (y, x + d), (y + d, x), (y + d, x + d)]
+    potentialSquare d = [(y, x + d), (y + d, x), (y + d, x + d)]
 
     isSquare = all isTree
     isTree p = at p == '#'
