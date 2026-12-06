@@ -1,8 +1,8 @@
 import Data.Map (Map)
 import Data.Map qualified as Map
+import Data.Maybe qualified as Maybe
 import Data.Set (Set, empty)
 import Data.Set qualified as Set
-import qualified Data.Maybe as Maybe
 
 main = do
   instructions <- lines <$> readFile "input.txt"
@@ -13,6 +13,31 @@ main = do
 
   print center
 
+  let circles =
+        [ circle (47, 30) (dist mesh 1 2026),
+          circle (29, 59) (dist mesh 2 2026),
+          circle (56, 35) (dist mesh 3 2026)
+        ]
+
+  print $ foldl1 Set.intersection circles
+
+dist :: Mesh -> Int -> Int -> Int
+dist mesh from to = bfs 0 (Set.singleton from) (Set.singleton from)
+  where
+    bfs d frontier visited =
+      if Set.member to frontier
+        then d
+        else bfs (d + 1) next (Set.union visited next)
+      where
+        next = Set.difference (Set.unions [Map.findWithDefault Set.empty n mesh | n <- Set.toList frontier]) visited
+
+circle (cx, cy) d =
+  Set.fromList
+    [ (x, y)
+    | x <- [cx - d .. cx + d],
+      y <- [cy - d .. cy + d],
+      abs (x - cx) + abs (y - cy) == d
+    ]
 
 type Mesh = Map Int (Set Int)
 
