@@ -9,8 +9,9 @@ main = do
 
 findLetter seed i = seed !! until (< length seed) (findIndex (length seed)) i
 
-findIndex seedLength i = (step - 1) + (step - 1) - delta
+findIndex seedLength i = end - delta
   where
+    end = 2 * (step - 1)
     step = findStep seedLength i
     delta = i - findStepStart seedLength i
 
